@@ -1,5 +1,7 @@
 # raehyeon
 
+[![npm](https://img.shields.io/npm/v/raehyeon)](https://www.npmjs.com/package/raehyeon)
+
 Client, CLI, and agent kit for [raehyeon.com](https://raehyeon.com), the portfolio of Raehyeon (Neo) Jeong.
 
 The site publishes its content for machines as well as people: an MCP server, a small JSON API, a natural-language search endpoint, and Markdown for every page. This repository is the easy way in. Everything is read-only and public. No account and no API key.
@@ -29,7 +31,7 @@ For clients that only speak stdio, the CLI bridges to the same server:
 ```json
 {
   "mcpServers": {
-    "raehyeon": { "command": "npx", "args": ["-y", "github:raehy19/raehyeon-site-client", "mcp"] }
+    "raehyeon": { "command": "npx", "args": ["-y", "raehyeon", "mcp"] }
   }
 }
 ```
@@ -39,18 +41,18 @@ Tools: `search_site`, `list_projects`, `list_essays`, `read_page`, `get_site_ove
 ## CLI
 
 ```sh
-npx github:raehy19/raehyeon-site-client search "payments platform"
-npx github:raehy19/raehyeon-site-client ask "What did he build at Parentlyze?"
-npx github:raehy19/raehyeon-site-client read /en/projects-log/parentlyze
-npx github:raehy19/raehyeon-site-client projects --lang ko
+npx raehyeon search "payments platform"
+npx raehyeon ask "What did he build at Parentlyze?"
+npx raehyeon read /en/projects-log/parentlyze
+npx raehyeon projects --lang ko
 ```
 
-Add `--json` for raw JSON and `--help` for every command. Installed globally (`npm install -g github:raehy19/raehyeon-site-client`), the command is `raehyeon`.
+Add `--json` for raw JSON and `--help` for every command.
 
 ## Library
 
 ```sh
-npm install github:raehy19/raehyeon-site-client
+npm install raehyeon
 ```
 
 ```js

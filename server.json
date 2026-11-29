@@ -3,8 +3,32 @@
   "name": "com.raehyeon/site",
   "title": "Raehyeon (Neo) Jeong — portfolio",
   "description": "Read-only search and Markdown access to the portfolio of Raehyeon (Neo) Jeong.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://raehyeon.com/en/developers",
-  "repository": { "url": "https://github.com/raehy19/raehyeon-site-client", "source": "github" },
-  "remotes": [{ "type": "streamable-http", "url": "https://raehyeon.com/mcp" }]
+  "repository": {
+    "url": "https://github.com/raehy19/raehyeon-site-client",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://raehyeon.com/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "raehyeon",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ]
+    }
+  ]
 }
