@@ -29,7 +29,7 @@ For clients that only speak stdio, the CLI bridges to the same server:
 ```json
 {
   "mcpServers": {
-    "raehyeon": { "command": "npx", "args": ["-y", "raehyeon", "mcp"] }
+    "raehyeon": { "command": "npx", "args": ["-y", "github:raehy19/raehyeon-site-client", "mcp"] }
   }
 }
 ```
@@ -39,18 +39,18 @@ Tools: `search_site`, `list_projects`, `list_essays`, `read_page`, `get_site_ove
 ## CLI
 
 ```sh
-npx raehyeon search "payments platform"
-npx raehyeon ask "What did he build at Parentlyze?"
-npx raehyeon read /en/projects-log/parentlyze
-npx raehyeon projects --lang ko
+npx github:raehy19/raehyeon-site-client search "payments platform"
+npx github:raehy19/raehyeon-site-client ask "What did he build at Parentlyze?"
+npx github:raehy19/raehyeon-site-client read /en/projects-log/parentlyze
+npx github:raehy19/raehyeon-site-client projects --lang ko
 ```
 
-Add `--json` for raw JSON. Run `npx raehyeon --help` for every command.
+Add `--json` for raw JSON and `--help` for every command. Installed globally (`npm install -g github:raehy19/raehyeon-site-client`), the command is `raehyeon`.
 
 ## Library
 
 ```sh
-npm install raehyeon
+npm install github:raehy19/raehyeon-site-client
 ```
 
 ```js
