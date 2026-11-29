@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.raehyeon/site",
+  "title": "Raehyeon (Neo) Jeong — portfolio",
+  "description": "Read-only search and Markdown access to the portfolio of Raehyeon (Neo) Jeong.",
+  "version": "1.0.0",
+  "websiteUrl": "https://raehyeon.com/en/developers",
+  "repository": { "url": "https://github.com/raehy19/raehyeon-site-client", "source": "github" },
+  "remotes": [{ "type": "streamable-http", "url": "https://raehyeon.com/mcp" }]
+}

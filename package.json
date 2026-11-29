@@ -1,0 +1,22 @@
+{
+  "name": "raehyeon",
+  "version": "1.0.0",
+  "description": "Client, CLI, and stdio MCP bridge for raehyeon.com, the portfolio of Raehyeon (Neo) Jeong. Read-only, no API key.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Raehyeon (Neo) Jeong (https://raehyeon.com)",
+  "homepage": "https://raehyeon.com/en/developers",
+  "repository": { "type": "git", "url": "git+https://github.com/raehy19/raehyeon-site-client.git" },
+  "bugs": { "url": "https://github.com/raehy19/raehyeon-site-client/issues" },
+  "keywords": ["raehyeon", "portfolio", "mcp", "mcp-server", "model-context-protocol", "nlweb", "cli", "sdk", "agent-skills"],
+  "mcpName": "com.raehyeon/site",
+  "bin": { "raehyeon": "bin/raehyeon.js" },
+  "exports": { ".": { "types": "./src/index.d.ts", "default": "./src/index.js" } },
+  "types": "./src/index.d.ts",
+  "files": ["src", "bin", "skills", "AGENTS.md", "plugin.json", "mcp.json"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:live": "RAEHYEON_LIVE=1 node --test test/*.test.js"
+  }
+}

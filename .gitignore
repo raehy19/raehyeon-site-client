@@ -1,0 +1,7 @@
+node_modules/
+*.pem
+*.hex
+*.key
+.env*
+.mcpregistry_*
+*.tgz

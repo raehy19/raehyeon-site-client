@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "raehyeon-site",
+  "version": "1.0.0",
+  "description": "Read raehyeon.com, the portfolio of Raehyeon (Neo) Jeong: a lookup skill plus the site's read-only MCP server.",
+  "author": { "name": "Raehyeon (Neo) Jeong", "url": "https://raehyeon.com" },
+  "homepage": "https://raehyeon.com/en/developers",
+  "repository": "https://github.com/raehy19/raehyeon-site-client",
+  "license": "MIT",
+  "keywords": ["portfolio", "mcp", "agent-skills"]
+}
