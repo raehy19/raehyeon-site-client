@@ -33,6 +33,10 @@ export interface AskResult {
   score: number;
   grounding: { snippet: string; source: string };
 }
+export interface RequestOptions {
+  /** Cancels the call, which then rejects with `signal.reason`. */
+  signal?: AbortSignal;
+}
 export interface PageFilter {
   language?: Language;
   type?: PageType;
@@ -44,20 +48,30 @@ export interface PageList {
   total: number;
 }
 export interface Client {
-  search(q: string, options?: PageFilter & { limit?: number }): Promise<SearchHit[]>;
-  listPages(options?: PageFilter & { limit?: number; cursor?: string }): Promise<PageList>;
-  allPages(filter?: PageFilter): AsyncGenerator<Page, void, void>;
-  getPage(path: string): Promise<PageWithMarkdown>;
-  ask(text: string, options?: { language?: Language }): Promise<AskResult[]>;
+  /** `limit` is 1 to 25. Default 8. */
+  search(q: string, options?: PageFilter & RequestOptions & { limit?: number }): Promise<SearchHit[]>;
+  /** `limit` is 1 to 100. Default 20. */
+  listPages(options?: PageFilter & RequestOptions & { limit?: number; cursor?: string }): Promise<PageList>;
+  allPages(filter?: PageFilter & RequestOptions): AsyncGenerator<Page, void, void>;
+  getPage(path: string, options?: RequestOptions): Promise<PageWithMarkdown>;
+  ask(text: string, options?: RequestOptions & { language?: Language }): Promise<AskResult[]>;
 }
+/** Thrown for every failed call except one you abort yourself. */
 export class RaehyeonApiError extends Error {
+  /** HTTP status, or 0 when there was no complete answer. */
   status: number;
+  /** A code from the API, or `network_error`, `timeout`, `invalid_response`, `http_error`. */
   code: string;
   hint?: string;
 }
 export const DEFAULT_BASE_URL: string;
 export const MCP_URL: string;
-export function createClient(options?: { baseUrl?: string; fetch?: typeof fetch }): Client;
+export function createClient(options?: {
+  baseUrl?: string;
+  fetch?: typeof fetch;
+  /** Longest wait for one complete answer, in milliseconds. Default 30000. 0 disables it. */
+  timeoutMs?: number;
+}): Client;
 export const search: Client['search'];
 export const listPages: Client['listPages'];
 export const getPage: Client['getPage'];

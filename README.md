@@ -69,7 +69,9 @@ for await (const project of client.allPages({ type: 'project', language: 'en' })
 }
 ```
 
-Zero dependencies, ESM, types included. Errors are `RaehyeonApiError` with `status`, `code`, and `hint` from the API.
+Zero dependencies, ESM, types included. Every failed call throws `RaehyeonApiError` with `status`, `code`, and the API's `hint`. Without a complete answer `status` is 0 and `code` is `network_error` or `timeout` (after 30 seconds; change it with `createClient({ timeoutMs })`). Every method also takes a `signal` to cancel it, and then rejects with `signal.reason`.
+
+`require('raehyeon')` works on Node 20.19, 22.12, and newer. On older versions, use `await import('raehyeon')`.
 
 ## Agent skill
 
