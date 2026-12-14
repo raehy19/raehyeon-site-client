@@ -8,6 +8,8 @@ import { RaehyeonApiError, createClient } from '../src/index.js';
 const reply = (status, body, type = 'application/json') => new Response(body === undefined ? null : typeof body === 'string' ? body : JSON.stringify(body), { status, headers: { 'Content-Type': type } });
 /** Never answers on its own; rejects the way fetch does when its signal aborts. */
 const hang = (_url, { signal }) => new Promise((_resolve, reject) => signal.addEventListener('abort', () => reject(signal.reason), { once: true }));
+/** A lost timeout or abort must fail the test, not hang the run. */
+const WITHIN = { timeout: 10_000 };
 const isError = (status, code) => (error) => error instanceof RaehyeonApiError && error.status === status && error.code === code;
 
 test('requests are built from options and errors carry the API code and hint', async () => {
@@ -33,7 +35,7 @@ test('requests are built from options and errors carry the API code and hint', a
   await assert.rejects(client.getPage('/en/nope'), (error) => error instanceof RaehyeonApiError && error.status === 404 && error.code === 'not_found' && error.hint === 'List valid paths.');
 });
 
-test('every failure is a RaehyeonApiError: no connection, timeout, dropped body, body that is not JSON', async () => {
+test('every failure is a RaehyeonApiError: no connection, timeout, dropped body, body that is not JSON', WITHIN, async () => {
   const withFetch = (fetch, options) => createClient({ baseUrl: 'https://example.test', fetch, ...options });
   await assert.rejects(withFetch(async () => { throw new TypeError('fetch failed', { cause: new Error('getaddrinfo ENOTFOUND') }); }).search('x'), (error) => isError(0, 'network_error')(error) && /ENOTFOUND/.test(error.message));
   await assert.rejects(withFetch(hang, { timeoutMs: 20 }).getPage('/en'), isError(0, 'timeout'));
@@ -43,7 +45,7 @@ test('every failure is a RaehyeonApiError: no connection, timeout, dropped body,
   await assert.rejects(withFetch(async () => reply(502, '<html>', 'text/html')).ask('x'), isError(502, 'http_error'));
 });
 
-test('an aborted call rejects with the reason of its signal', async () => {
+test('an aborted call rejects with the reason of its signal', WITHIN, async () => {
   const client = createClient({ fetch: hang });
   const reason = new Error('stop');
   for (const call of [(signal) => client.search('x', { signal }), (signal) => client.getPage('/en', { signal }), (signal) => client.ask('x', { signal }), (signal) => client.allPages({ signal }).next()]) {
@@ -65,7 +67,7 @@ const bridge = (fetch, options) => {
 };
 const call = (id, method = 'tools/list') => JSON.stringify({ jsonrpc: '2.0', id, method });
 
-test('the bridge answers every request once, whatever the remote does', async () => {
+test('the bridge answers every request once, whatever the remote does', WITHIN, async () => {
   const cases = [
     ['an HTML error page', async () => reply(502, '<html>Bad gateway</html>', 'text/html'), /HTTP 502/],
     ['an error body that is not JSON-RPC', async () => reply(429, { error: { code: 'rate_limited' } }), /HTTP 429/],
@@ -103,7 +105,7 @@ test('the bridge passes answers through, as JSON or SSE, and is silent for notif
   assert.deepEqual(broken.out.map(({ id, error }) => [id, error.code]), [[null, -32700], [null, -32600]]);
 });
 
-test('the bridge runs requests side by side, honours cancellation, and sends the negotiated version', async () => {
+test('the bridge runs requests side by side, honours cancellation, and sends the negotiated version', WITHIN, async () => {
   const versions = [];
   const { out, handle } = bridge((url, init) => {
     const { id, method } = JSON.parse(init.body);
