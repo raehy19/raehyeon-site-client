@@ -7,7 +7,7 @@ Instructions for AI coding agents working in this repository, and for agents tha
 The public client kit for [raehyeon.com](https://raehyeon.com), the portfolio of Raehyeon (Neo) Jeong. It contains:
 
 - `src/` — a zero-dependency JavaScript client for the site's read-only content API (`src/index.js`, types in `src/index.d.ts`)
-- `bin/raehyeon.js` — the `raehyeon` CLI, including `raehyeon mcp`, a stdio bridge to the remote MCP server
+- `bin/raehyeon.js` — the `raehyeon` CLI, including `raehyeon mcp`, a stdio bridge (`src/bridge.js`) to the remote MCP server
 - `skills/read-raehyeon-site/SKILL.md` — an agent skill describing how to look things up on the site
 - `plugin.json`, `mcp.json` — Agent Plugins manifest bundling the skill and the MCP server
 - `server.json` — the MCP Registry entry for `com.raehyeon/site`

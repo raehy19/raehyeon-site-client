@@ -1,6 +1,6 @@
 {
   "name": "raehyeon",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Client, CLI, and stdio MCP bridge for raehyeon.com, the portfolio of Raehyeon (Neo) Jeong. Read-only, no API key.",
   "type": "module",
   "license": "MIT",
